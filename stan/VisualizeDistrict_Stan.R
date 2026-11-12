@@ -185,7 +185,7 @@ Pred_long <- lapply(seq_along(districts), function(i) {
     district = as.character(district),
     year = as.character(year),
     jdate = as.character(jdate)) %>% 
-  select(district, year, jdate, Pred_CE)
+  dplyr::select(district, year, jdate, Pred_CE)
 
 Pred_long$jdate <- as.integer(Pred_long$jdate)
 Pred_long$year <- as.integer(Pred_long$year)

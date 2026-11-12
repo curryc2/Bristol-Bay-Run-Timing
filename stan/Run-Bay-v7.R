@@ -43,7 +43,7 @@ n.iter <- 5e3 #1e4
 n.thin <- 2 #4
 # Determine number of Stan Samples
 (n.iter/n.thin)*0.5*n.chains
-version <- "V6"
+version <- "V7"
 
 # Create Stan data
 stan.data <- list("CPUE"=CPUE_data, "CE"=CE_data, "Nyear"=Nyear,
@@ -55,7 +55,7 @@ stan.data <- list("CPUE"=CPUE_data, "CE"=CE_data, "Nyear"=Nyear,
 # With random variation
 init_fun <- function(chain_id=1) {
   list(
-    RPI_int = runif(1, 0, 20000),
+    RPI_int = runif(1, 2000, 10000),
     TT_int = rnorm(1, 7, 2),
     RPI_slp =  rnorm(n=NcovarRPI, 0, 100),
     TT_slp =  rnorm(n=NcovarTT, 0, 1),

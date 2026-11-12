@@ -16,6 +16,8 @@ source(here("data/get-airport-data.r"))
 
 source(here("data/get-streamflow-data.R"))
 
+source(here("data/get_propO2-data.R"))
+
 #SST data 
 
 SST_means <- SST_means %>%
@@ -46,6 +48,7 @@ Streamflow <- Streamflow %>%
 
 ######Clean up data and combine into a data frame to generate models from
 Regression_dat <- full_join(SST_means, Wind_dat, by= "YEAR")
+Regression_dat <- full_join(Regression_dat, prop_O2, by= "YEAR")
 Regression_dat <- full_join(Regression_dat, Streamflow, by= "YEAR")%>%arrange(YEAR) %>% filter(YEAR>1989)
 Regression_dat <- as.data.frame(Regression_dat)
 
@@ -56,7 +59,7 @@ Regression_dat <- Regression_dat %>% mutate(meanSST = as.numeric(scale(meanSST))
 Regression_dat <- Regression_dat %>% mutate(mean_eastwind = as.numeric(scale(mean_eastwind)))
 Regression_dat <- Regression_dat %>% mutate(mean_northwind = as.numeric(scale(mean_northwind)))
 Regression_dat <- Regression_dat %>% mutate(meanflow = as.numeric(scale(meanflow)))
-
+Regression_dat <- Regression_dat %>% mutate(prop_O2 = as.numeric(scale(prop_O2)))
 Regression_dat[is.na(Regression_dat)] <- 0
 
 
