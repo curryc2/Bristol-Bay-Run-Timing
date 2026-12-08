@@ -4,7 +4,7 @@ require(dplyr)
 require(rstan)
 
 # Control Section ==================================
-version <- "v1"
+version <- "v2"
 
 dir.figs <- here("figs",paste0("district",version))
 dir.create(dir.figs, recursive=TRUE)
@@ -30,8 +30,12 @@ summary(stan.fit)$summary
 # Convergence diagnostics
 #--------------------------------------------------
 summary(stan.fit)$summary[, "Rhat"]
-summary(stan.fit)$summary[, "n_eff"]
-
+neff <- summary(stan.fit)$summary[, "n_eff"]
+if (any(neff < 500, na.rm = TRUE)) {
+  print(neff[neff < 500])
+} else {
+  print("All parameters have n_eff >= 500")
+}
 
 #install.packages("shinystan")
 #install.packages("shinystan")
@@ -43,7 +47,8 @@ summary(stan.fit)$summary[, "n_eff"]
 #--------------------------------------------------
 # Traceplots
 #--------------------------------------------------
-districts <- c("Ugashik", "Egegik", "Kvichak", "Nushagak", "Togiak")
+#districts <- c("Ugashik", "Egegik", "Kvichak", "Nushagak", "Togiak")
+districts <- c("Ugashik", "Egegik", "Kvichak", "Nushagak")
 fit.years <- 2005:2025
 
 #This now plots a seperate one for each district with years as panels, repeats for all parameters

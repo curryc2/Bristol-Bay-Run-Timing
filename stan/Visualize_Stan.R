@@ -22,6 +22,7 @@ pars <- rstan::extract(stan.fit)
 #--------------------------------------------------
 print(stan.fit)
 
+
 # Summary table
 summary(stan.fit)$summary
 
